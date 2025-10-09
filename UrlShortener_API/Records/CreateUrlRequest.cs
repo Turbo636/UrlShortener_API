@@ -4,8 +4,11 @@ namespace UrlShortener_API.Records
 {
     public class CreateUrlRequest
     {
-        [JsonPropertyName("url")]
-        public string Url { get; set; }
+        [JsonPropertyName("longUrl")]
+        public string LongUrl { get; set; }
+
+        [JsonPropertyName("shortUrl")]
+        public string ShortUrl { get; set; }
         public UserDto User { get; set; }
     }
 }

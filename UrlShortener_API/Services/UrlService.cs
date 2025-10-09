@@ -13,14 +13,11 @@ namespace UrlShortener_API.Services
             _db = db;
             _config = config;
         }
-        public async Task<string> CreateShortUrl(UserDto user, string url, string shortUrl)
+        public async Task<bool> CreateShortUrl(UserDto user, string url, string shortUrl)
         {
             var shortUrlSaved = await _db.SaveShortUrl(user, url, shortUrl);
-            if (shortUrlSaved)
-            {
-                return $"{_config.GetValue<string>("BaseUrl")}/{shortUrl}"; 
-            }
-            return "";
+            
+            return shortUrlSaved;
         }
 
         public Task<object> RetrieveClicks(UserDto user)

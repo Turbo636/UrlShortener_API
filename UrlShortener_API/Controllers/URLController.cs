@@ -27,17 +27,17 @@ namespace UrlShortener_API.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateShortUrl([FromBody] CreateUrlRequest request)
         {
-            if (string.IsNullOrEmpty(request.Url))
+            if (string.IsNullOrWhiteSpace(request.ShortUrl) || string.IsNullOrWhiteSpace(request.LongUrl))
                 return BadRequest("URL cannot be empty.");
 
-            string shortUrl = Guid.NewGuid().ToString("N")[..6];
+
             //var shortUrl = $"https://short.ly/{Guid.NewGuid().ToString().Substring(0, 8)}";
-            shortUrl = await _urlService.CreateShortUrl(request.User, request.Url, shortUrl);
+            var created = await _urlService.CreateShortUrl(request.User, request.LongUrl, request.ShortUrl);
 
             return Ok(new
             {
-                originalUrl = request.Url,
-                shortUrl
+                originalUrl = request.LongUrl,
+                shortUrl = request.ShortUrl
             });
         }
     }
