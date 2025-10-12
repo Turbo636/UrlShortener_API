@@ -9,8 +9,12 @@ namespace UrlShortener_API.Interfaces
 
         Task<string> UpdateWallet(decimal amount);
 
-        Task<UserDto> RetrieveClicks(UserDto user);
+        Task<List<UrlClicksDto>> RetrieveClicks(UserDto user);
 
         Task<bool> SaveShortUrl(UserDto user, string originalUrl, string shortUrl);
+
+        Task<string> RetrieveUrl(string shortUrl);
+
+        void InsertClick(string url);
     }
 }

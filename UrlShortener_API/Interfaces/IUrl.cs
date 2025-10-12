@@ -6,6 +6,10 @@ namespace UrlShortener_API.Interfaces
     {
         Task<bool> CreateShortUrl(UserDto user, string url, string shortUrl);
 
-        Task<object> RetrieveClicks(UserDto user);
+        Task<List<UrlClicksDto>> RetrieveClicks(UserDto user);
+
+        Task<string> RetrieveOriginalUrl(string shortUrl);
+
+        void InsertClicks(string url);
     }
 }

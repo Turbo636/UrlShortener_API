@@ -20,9 +20,19 @@ namespace UrlShortener_API.Services
             return shortUrlSaved;
         }
 
-        public Task<object> RetrieveClicks(UserDto user)
+        public async Task<List<UrlClicksDto>> RetrieveClicks(UserDto user)
         {
-            throw new NotImplementedException();
+            return await _db.RetrieveClicks(user);
+        }
+
+        public async Task<string> RetrieveOriginalUrl(string shortUrl)
+        {
+            return await _db.RetrieveUrl(shortUrl);
+        }
+
+        public void InsertClicks(string url)
+        {
+            _db.InsertClick(url);
         }
     }
 }

@@ -34,11 +34,38 @@ namespace UrlShortener_API.Controllers
             //var shortUrl = $"https://short.ly/{Guid.NewGuid().ToString().Substring(0, 8)}";
             var created = await _urlService.CreateShortUrl(request.User, request.LongUrl, request.ShortUrl);
 
+            if (!request.ShortUrl.Contains("http://localhost:8080")) request.ShortUrl = $"http://localhost:8080/{request.ShortUrl}";
+
             return Ok(new
             {
                 originalUrl = request.LongUrl,
                 shortUrl = request.ShortUrl
             });
+        }
+
+
+        [Authorize]
+        [HttpPost("clicks")]
+        public async Task<IActionResult> RetrieveUserUrlClicks([FromBody] UserDto request)
+        {
+            var urlClicks = await _urlService.RetrieveClicks(request);
+            return Ok(urlClicks);
+        }
+
+        [AllowAnonymous]
+        [HttpGet("{shortCode}")]
+        public async Task<IActionResult> GetOriginalUrl(string shortCode)
+        {
+            if (string.IsNullOrWhiteSpace(shortCode)) return BadRequest("Please provide shortCode");
+
+            var link = await _urlService.RetrieveOriginalUrl(shortCode);
+            if (link == null)
+                return NotFound(new { message = "Link not found" });
+
+            //link.ClickCount++;
+            _urlService.InsertClicks(shortCode);
+
+            return Ok(new { originalUrl = link });
         }
     }
 }
